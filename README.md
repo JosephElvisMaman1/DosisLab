@@ -13,7 +13,7 @@
 
 *Vademécum Perú, terapéutica escalonada por enfermedad CIE-10, calculadora pediátrica/renal, auditoría de Historia Clínica con 5 niveles de choques y simulacros SM-2 sin límites.*
 
-[Ver Video Demo (36s)](https://github.com/JosephElvisMaman1/DosisLab/blob/main/media_showcase/dosislab_v21_showcase_bgm.mp4) &nbsp;·&nbsp; [Explorar Capturas](#galeria-de-la-aplicacion) &nbsp;·&nbsp; [Planes y Acceso](#planes-disponibles)
+[Ver Video Demo (56s)](https://github.com/JosephElvisMaman1/DosisLab/blob/main/media_showcase/dosislab_v21_showcase_bgm.mp4) &nbsp;·&nbsp; [Explorar Capturas](#galeria-de-la-aplicacion) &nbsp;·&nbsp; [Planes y Acceso](#planes-disponibles)
 
 </div>
 
@@ -38,7 +38,7 @@ Diseñada para médicos, internos y estudiantes de ciencias de la salud que nece
 
 Haz clic en el enlace para reproducir o descargar el video de presentación de **DosisLab** grabado directamente sobre la aplicación real:
 
-- **[Reproducir Showcase DosisLab v2.1 (MP4 · 36 s · 1080×1920)](media_showcase/dosislab_v21_showcase_bgm.mp4)**
+- **[Reproducir Showcase DosisLab v2.1 (MP4 · 56 s · 1080×1920)](media_showcase/dosislab_v21_showcase_bgm.mp4)**
 
 ---
 
@@ -99,7 +99,7 @@ Haz clic en el enlace para reproducir o descargar el video de presentación de *
 <a id="planes-disponibles"></a>
 ## Planes Disponibles
 
-| Característica | Modo Demo (`S/ 0`) | Plan Básico (`S/ 5`) | Plan Pro Completo (`S/ 18`) |
+| Característica | Modo Demo (`S/ 0`) | Plan Básico (`S/ 5`) x mes | Plan Pro Completo (`S/ 18`) x mes |
 | :--- | :---: | :---: | :---: |
 | Vademécum Perú (667 fármacos) | 5 fichas / día | Ilimitado + Marcas + Kardex EV | Ilimitado + Daño por Órgano + Exportar |
 | Enfermedades CIE-10 (92 patologías) | Vitrina | 1ra y 2da línea | Completo + Fármacos Prohibidos + HC |
