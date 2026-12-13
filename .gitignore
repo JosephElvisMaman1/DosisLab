@@ -1,0 +1,44 @@
+# Llaves privadas de firma y certificados (NUNCA subir a GitHub)
+.keys/
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Código fuente Android propietario, compilados y configuración local
+app/
+gradle/
+build/
+.gradle/
+.kotlin/
+local.properties
+build.gradle.kts
+settings.gradle.kts
+gradle.properties
+gradlew
+gradlew.bat
+.idea/
+*.iml
+
+# Bases de datos, datasets clínicos, guías internas y scripts privados
+data/
+docs/
+.github/workflows/clinical_guidelines_cicd.yml
+scripts/*
+!scripts/generar_licencia.py
+!scripts/manage_accounts_registry.py
+!scripts/test_manage_accounts_registry.py
+
+# Excluir archivos pesados de producción multimedia excepto las capturas y el video final
+media_showcase/*
+!media_showcase/dosislab_logo.png
+!media_showcase/dosislab_v21_showcase_bgm.mp4
+!media_showcase/screenshots/
+!media_showcase/screenshots/*.png
+
+# Cachés de Python
+__pycache__/
+*.py[cod]
+.venv/

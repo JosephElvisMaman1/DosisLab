@@ -1,0 +1,154 @@
+name: DosisLab Account Licensing (create / renew / transfer / revoke)
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Operacion sobre la cuenta"
+        required: true
+        type: choice
+        options:
+          - create_or_renew
+          - transfer_lost_phone
+          - revoke_account
+      account_id:
+        description: "Correo o usuario de la cuenta (ej. ana@gmail.com)"
+        required: true
+        type: string
+      display_name:
+        description: "Nombre visible (obligatorio solo para cuentas nuevas)"
+        required: false
+        type: string
+      pin_or_recovery_code:
+        description: "PIN de recuperacion (6+ caracteres). Cuenta nueva: solo se guarda hash PBKDF2. Transferencia: obligatorio."
+        required: false
+        type: string
+      plan:
+        description: "Plan"
+        required: true
+        default: PRO
+        type: choice
+        options:
+          - PRO
+          - BASICO
+      device_id:
+        description: "ID DL-XXXX-XXXX del telefono (nuevo telefono en transferencias)"
+        required: false
+        type: string
+      duration_days:
+        description: "Duracion en dias (vacio = 30 dias en create_or_renew; conserva vencimiento en transfer_lost_phone)"
+        required: false
+        default: ""
+        type: string
+
+# Un solo escritor a la vez sobre el registro firmado.
+concurrency:
+  group: dosislab-account-registry
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-registry:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+      DOSISLAB_ECDSA_PRIVATE_KEY_PEM: ${{ secrets.DOSISLAB_ECDSA_PRIVATE_KEY_PEM }}
+      # Entradas llegan por variables de entorno (nunca interpoladas directo en bash).
+      IN_ACTION: ${{ inputs.action }}
+      IN_ACCOUNT: ${{ inputs.account_id }}
+      IN_NAME: ${{ inputs.display_name }}
+      IN_PIN: ${{ inputs.pin_or_recovery_code }}
+      IN_PLAN: ${{ inputs.plan }}
+      IN_DEVICE: ${{ inputs.device_id }}
+      IN_DAYS: ${{ inputs.duration_days }}
+
+    steps:
+      - name: Mask sensitive PIN input
+        run: |
+          if [ -n "$IN_PIN" ]; then
+            echo "::add-mask::$IN_PIN"
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install cryptography
+        run: python -m pip install --upgrade pip cryptography
+
+      - name: Require signing secret
+        run: |
+          if [ -z "$DOSISLAB_ECDSA_PRIVATE_KEY_PEM" ]; then
+            echo "::error::Falta el secreto DOSISLAB_ECDSA_PRIVATE_KEY_PEM (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+
+      - name: Verify current manifest signature
+        run: python scripts/manage_accounts_registry.py verify-manifest
+
+      - name: Apply account operation and re-sign manifest
+        run: |
+          set -euo pipefail
+          CMD=(python scripts/manage_accounts_registry.py --summary-file "$GITHUB_STEP_SUMMARY")
+          case "$IN_ACTION" in
+            create_or_renew)
+              DAYS="${IN_DAYS:-30}"
+              ARGS=(upsert-account --account-id "$IN_ACCOUNT" --plan "$IN_PLAN" --duration-days "$DAYS")
+              [ -n "$IN_NAME" ] && ARGS+=(--display-name "$IN_NAME")
+              [ -n "$IN_PIN" ] && ARGS+=(--pin "$IN_PIN")
+              [ -n "$IN_DEVICE" ] && ARGS+=(--device-id "$IN_DEVICE")
+              ;;
+            transfer_lost_phone)
+              [ -n "$IN_DEVICE" ] || { echo "::error::device_id (nuevo telefono) es obligatorio"; exit 1; }
+              [ -n "$IN_PIN" ] || { echo "::error::pin_or_recovery_code es obligatorio para transferir"; exit 1; }
+              ARGS=(transfer-device --account-id "$IN_ACCOUNT" --new-device-id "$IN_DEVICE" --pin "$IN_PIN")
+              [ -n "$IN_DAYS" ] && ARGS+=(--duration-days "$IN_DAYS")
+              ;;
+            revoke_account)
+              ARGS=(revoke-account --account-id "$IN_ACCOUNT")
+              ;;
+            *)
+              echo "::error::accion desconocida: $IN_ACTION"; exit 1 ;;
+          esac
+          "${CMD[@]}" "${ARGS[@]}"
+
+      - name: Verify updated manifest (public key only)
+        run: |
+          python scripts/manage_accounts_registry.py verify-manifest
+          python -m unittest scripts/test_manage_accounts_registry.py -v
+
+      - name: Commit signed manifest
+        run: |
+          set -euo pipefail
+          git config user.name "dosislab-registry-bot"
+          git config user.email "dosislab-registry-bot@users.noreply.github.com"
+          git add registry/dosislab_accounts_manifest.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios en el registro."
+          else
+            git commit -m "registry: ${IN_ACTION} (manifiesto firmado actualizado)"
+            PUSHED=0
+            for i in 1 2 3; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                PUSHED=1
+                break
+              fi
+              sleep 5
+            done
+            if [ "$PUSHED" -ne 1 ]; then
+              echo "::error::No se pudo hacer push del manifiesto actualizado tras 3 intentos."
+              exit 1
+            fi
+          fi
+
+      - name: Upload signed manifest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dosislab-accounts-manifest-${{ github.run_number }}
+          path: registry/dosislab_accounts_manifest.json

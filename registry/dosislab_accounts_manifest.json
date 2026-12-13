@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "generated_at_epoch_ms": 1796661917627,
+  "signature_ecdsa_b64": "G78hm1NYevXTHXmaGidIbLIOWuwOx8ApvrzsK4AqKrbz8gmUKFiTbNdpwvOayzmFA1KiOTCNAQYlFEVvFrUD+Q==",
+  "public_key_x509_b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEd2ifGcWwZ+k3rmukS5UL94xrWfmE8b52nSxifzQElCsFoLeGLB8j3elSHd+Rn8NLKQRqGFks+T4rrUEjaV2Seg==",
+  "accounts": [
+    {
+      "account_id": "demo.pro@dosislab.pe",
+      "display_name": "Demo Pro",
+      "recovery_pin_salt_hex": "ed1b3e93ba400ffb07de2b3e78b4dde1",
+      "recovery_pin_pbkdf2": "1923b4996066fe817d6639c9ad01a93f7c6ab66a76251f6d2b23eadfcd91291b",
+      "pbkdf2_iterations": 120000,
+      "plan": "PRO",
+      "status": "ACTIVE",
+      "active_device_id": "DL-5JGM-6QDY",
+      "device_epoch": 1,
+      "issued_at_epoch_ms": 1796661900000,
+      "expires_at_epoch_ms": 1828197900000,
+      "offline_grace_days": 7,
+      "revoked_devices": [],
+      "signed_lease_token": "DLA3.AwLotcZYBm4KyhwdMll-AAAAAQHI6i0ACAUgB13uNhDUDvRbfpmDVh7gX94BCCDa3JOAb74bn86l9es4mV_TTRXJ74R00Y8oEPuHSLdqbqDrPI58OygS-g9hy_A"
+    },
+    {
+      "account_id": "maria.migrada@dosislab.pe",
+      "display_name": "Maria Migrada",
+      "recovery_pin_salt_hex": "bee298117f7c24da7229135adf3dbf7d",
+      "recovery_pin_pbkdf2": "5fc6d18a304dfa5807d4c30a7b40b07cfeb6cb9e7c5d182d8276a55317bdd933",
+      "pbkdf2_iterations": 120000,
+      "plan": "PRO",
+      "status": "ACTIVE",
+      "active_device_id": "DL-N5JG-5SYM",
+      "device_epoch": 2,
+      "issued_at_epoch_ms": 1796661900000,
+      "expires_at_epoch_ms": 1828197900000,
+      "offline_grace_days": 7,
+      "revoked_devices": [
+        {
+          "device_id": "DL-FDNX-FGJS",
+          "epoch": 1,
+          "revoked_at_epoch_ms": 1796661917627
+        }
+      ],
+      "signed_lease_token": "DLA3.AwJ_-PAWFEPeYKDg4ePTAAAAAgHI6i0ACAUgB4oejdPNCCiTxtK0jUV1O7CSHn7POJRom_BKu4XeSQAonUlWcGQbgiRN0NIXWsxaxL9HAjslMGonIXwAgWb_90Y"
+    }
+  ]
+}
