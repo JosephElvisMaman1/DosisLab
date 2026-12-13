@@ -9,6 +9,7 @@
 
 # Código fuente Android propietario, compilados y configuración local
 app/
+admin_app/
 gradle/
 build/
 .gradle/
@@ -38,7 +39,8 @@ media_showcase/*
 !media_showcase/screenshots/
 !media_showcase/screenshots/*.png
 
-# Cachés de Python
+# Cachés de Python y lanzadores locales de admin
 __pycache__/
 *.py[cod]
 .venv/
+Iniciar_DosisLab_Admin.bat

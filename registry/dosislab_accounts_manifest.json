@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "generated_at_epoch_ms": 1796661917627,
-  "signature_ecdsa_b64": "G78hm1NYevXTHXmaGidIbLIOWuwOx8ApvrzsK4AqKrbz8gmUKFiTbNdpwvOayzmFA1KiOTCNAQYlFEVvFrUD+Q==",
+  "generated_at_epoch_ms": 1797170142482,
+  "signature_ecdsa_b64": "Tkez2oATjM89JgOWy9Yfz3SdlY7RQ/BeTOKgohlW1w1pJxd6y9h7zQfccUpoxT7A/qwO1MVv0MF4L6xSilpaNQ==",
   "public_key_x509_b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEd2ifGcWwZ+k3rmukS5UL94xrWfmE8b52nSxifzQElCsFoLeGLB8j3elSHd+Rn8NLKQRqGFks+T4rrUEjaV2Seg==",
   "accounts": [
     {
@@ -11,14 +11,36 @@
       "recovery_pin_pbkdf2": "1923b4996066fe817d6639c9ad01a93f7c6ab66a76251f6d2b23eadfcd91291b",
       "pbkdf2_iterations": 120000,
       "plan": "PRO",
+      "status": "REVOKED",
+      "active_device_id": "DL-5JGM-6QDY",
+      "device_epoch": 2,
+      "issued_at_epoch_ms": 1796661900000,
+      "expires_at_epoch_ms": 1797168300000,
+      "offline_grace_days": 7,
+      "revoked_devices": [
+        {
+          "device_id": "DL-5JGM-6QDY",
+          "epoch": 1,
+          "revoked_at_epoch_ms": 1797168310422
+        }
+      ],
+      "signed_lease_token": "-"
+    },
+    {
+      "account_id": "josephm20mendoza@gmail.com",
+      "display_name": "Joseph Mendoza",
+      "recovery_pin_salt_hex": "df2615f11f4720b9d2fe1012d696e141",
+      "recovery_pin_pbkdf2": "c62facbca1a749280a234a0d26f5ebd6930b5ffcc2f31cf3a728f576a0015b05",
+      "pbkdf2_iterations": 120000,
+      "plan": "PRO",
       "status": "ACTIVE",
       "active_device_id": "DL-5JGM-6QDY",
       "device_epoch": 1,
-      "issued_at_epoch_ms": 1796661900000,
-      "expires_at_epoch_ms": 1828197900000,
+      "issued_at_epoch_ms": 1797170100000,
+      "expires_at_epoch_ms": 1828706100000,
       "offline_grace_days": 7,
       "revoked_devices": [],
-      "signed_lease_token": "DLA3.AwLotcZYBm4KyhwdMll-AAAAAQHI6i0ACAUgB13uNhDUDvRbfpmDVh7gX94BCCDa3JOAb74bn86l9es4mV_TTRXJ74R00Y8oEPuHSLdqbqDrPI58OygS-g9hy_A"
+      "signed_lease_token": "DLA3.AwLNapB5U0S2UhwdMll-AAAAAQHJC0MACAUgB52CGakSltDhA05RPk_h3RbbaaLU4UJmBvHgtTaovnD2ijzkIuFlUyaoEI4e6u9t0V1twzk9kBXQ21ewd6GtBnc"
     },
     {
       "account_id": "maria.migrada@dosislab.pe",

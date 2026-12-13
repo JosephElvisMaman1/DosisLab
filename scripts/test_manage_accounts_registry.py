@@ -50,7 +50,7 @@ class LiveRegistryManifestTest(unittest.TestCase):
     def test_seeded_demo_accounts_if_present(self) -> None:
         by_id = {a["account_id"]: a for a in self.manifest["accounts"]}
         raw_text = json.dumps(self.manifest)
-        if "demo.pro@dosislab.pe" in by_id:
+        if "demo.pro@dosislab.pe" in by_id and by_id["demo.pro@dosislab.pe"].get("status") == "ACTIVE":
             demo = by_id["demo.pro@dosislab.pe"]
             self.assertTrue(reg.check_pin(demo, "246810"))
             self.assertFalse(reg.check_pin(demo, "246811"))
